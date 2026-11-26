@@ -40,14 +40,16 @@ ARG OPENCV_VERSION
 WORKDIR /app
 
 COPY --from=opencv /usr/local/share/java/opencv4/*.jar /tmp/opencv.jar
-RUN mvn -B -q install:install-file -Dfile=/tmp/opencv.jar \
+RUN --mount=type=secret,id=maven_settings,target=/root/.m2/settings.xml \
+    mvn -B -q install:install-file -Dfile=/tmp/opencv.jar \
       -DgroupId=org.opencv -DartifactId=opencv -Dversion=${OPENCV_VERSION} -Dpackaging=jar
 
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
+RUN --mount=type=secret,id=maven_settings,target=/root/.m2/settings.xml \
+    mvn -B dependency:go-offline
 COPY src ./src
-RUN mvn -B package -DskipTests
-
+RUN --mount=type=secret,id=maven_settings,target=/root/.m2/settings.xml \
+    mvn -B package -DskipTests
 
 # Etapa 3: ejecución
 FROM eclipse-temurin:21-jre-jammy

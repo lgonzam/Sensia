@@ -1,0 +1,14 @@
+# =============================================================================
+# SensIA - construcción detrás de un proxy de salida (ver README, apartado 5)
+# Se activa copiándolo como docker-compose.override.yml
+# Requiere maven-settings.xml junto a este fichero
+# =============================================================================
+services:
+  backend-ws:
+    build:
+      secrets:
+        - maven_settings
+
+secrets:
+  maven_settings:
+    file: ./maven-settings.xml

@@ -167,6 +167,31 @@ docker compose ps        # todos los servicios deben aparecer como "healthy"
 
 La primera construcción tarda: compila OpenCV y descarga/exporta el modelo NER.
 
+** Si su red usa un proxy para la salida a Internet**, hay que tener en cuenta que Maven no usa `HTTPS_PROXY`: debe crear `maven-settings.xml` junto a `docker-compose.yml`. Editar fichero y sustituir la dirección del proxy/puerto en el organismo y las credenciales si existen.
+
+```bash
+cat > maven-settings.xml <<'EOF'
+<settings><proxies><proxy>
+  <id>salida</id><active>true</active><protocol>http</protocol>
+  <host>proxy.tuorganismo.es</host><port>8080</port>
+  <!-- si pide autenticación: <username>usuario</username><password>clave</password> -->
+</proxy></proxies></settings>
+EOF
+chmod 600 maven-settings.xml
+```
+
+Activar la sobrecarga de docker compose y usar los siguientes comandos pasando la variable de entorno:
+
+```bash
+cp docker-compose.proxy.yml docker-compose.override.yml
+P=http://proxy.tuorganismo.es:8080          # http://usuario:clave@proxy.tuorganismo.es:8080
+docker compose build --build-arg http_proxy=$P --build-arg https_proxy=$P
+docker compose up -d
+```
+
+En las actualizaciones con proxy, hay que usar el mismo procedimiento con `build`.
+
+
 ### 6. Verificación
 
 Estados de `docker compose ps`:

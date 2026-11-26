@@ -27,6 +27,8 @@
 
 * [ ] **[FIX-013]** Visor PDF: los iconos de las anotaciones de tipo nota se descargan de `unpkg.com` (`imageResourcesPath` de ng2-pdf-viewer, sin opción para cambiarlo). Bloquearlos con una Content-Security-Policy en nginx o servirlos desde la propia imagen.
 
+* [ ] **[FIX-014]** Los usuarios dados de alta con un nombre distinto del email no pueden iniciar sesión ni recuperar la contraseña. Solución provisional: poner mismo valor en el campo nombre (username) que en el campo email.
+
 ## Funcionalidades (Evolutivo - `develop`)
 
 * [ ] **[FEAT-001]** Integrar soporte para detección con YOLO / YOLOX (yolo+ort): matrículas, carteles, personas y vehículos en las imagenes.
@@ -65,7 +67,7 @@
 ## Despliegue (env.sh / docker-compose)
 
 * [ ] **[DEP-001]** env.sh: mejorar gestión de certificados para tareas de renovación e inclusión de nuevos clientes
-
+* [x] **[DEP-002]** En los requisitos era necesaria salida directa a Internet para la construccion de las imagenes. Se incluye soporte al uso de un proxy.
 
 ## Documentación
 
